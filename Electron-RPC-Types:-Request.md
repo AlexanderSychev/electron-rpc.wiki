@@ -8,8 +8,10 @@ Generic arguments:
 |------|---------|---------|---------------------------|
 | `A`  | `any[]` | `any[]` | Arguments tuple signature |
 
-Fields:
+### Fields:
 
 | Name   | Type | Description                             |
 |--------|------|-----------------------------------------|
 | `args` | `A`  | Array of arguments for remote procedure |
+
+See also [`Envelope` fields list](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:--Envelope#fields)
