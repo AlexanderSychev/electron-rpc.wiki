@@ -3,5 +3,7 @@ Request and response IPC channels names parameters - all fields are optional, an
 
 Fields:
 
-* `rpcRequestChannelName` (optional, `string` or `null` or `undefined`) - name of Electron channel for RPC requests;
-* `rpcResponseChannelName` (optional, `string` or `null` or `undefined`) - name of Electron channel for RPC responses;
+| Name                     | Type                              | Is required | Description                     |
+|--------------------------|-----------------------------------|-------------|---------------------------------|
+| `rpcRequestChannelName`  | `string` or `null` or `undefined` | No          | Name of Electron channel for RPC requests  |
+| `rpcResponseChannelName` | `string` or `null` or `undefined` | No          | Name of Electron channel for RPC responses |
