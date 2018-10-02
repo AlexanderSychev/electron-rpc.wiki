@@ -1,10 +1,11 @@
-## `const enum EnvelopeType`
+# `const enum EnvelopeType`
 Available RPC messages (envelopes) types. Constant enumeration for TypeScript code, will be replaced to constant values after compilation. In JavaScript you can require enumeration object.
 
-Values:
-
-* `NONBLOCKING` (equals `"EnvelopeType.NONBLOCKING"`) - nonblocking (several requests of this type may be executed in parallel);
-* `BLOCKING` (equals `"EnvelopeType.BLOCKING"`) - blocking (several requests of this type will be executed only in turn);
+### Values:
+| Name          | Equals                       | Description |
+|---------------|------------------------------|-------------|
+| `NONBLOCKING` | `"EnvelopeType.NONBLOCKING"` | Nonblocking (several requests of this type may be executed in parallel) |
+| `BLOCKING` | `"EnvelopeType.BLOCKING"` | Blocking (several requests of this type will be executed only in turn) |
 
 ### Examples
 
