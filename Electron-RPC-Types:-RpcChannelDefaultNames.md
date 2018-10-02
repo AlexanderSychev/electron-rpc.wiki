@@ -3,8 +3,10 @@ Default Electron IPC responses and requests channels names. Constant enumeration
 
 Values:
 
-* `REQUEST` (equals `"RpcChannelDefaultNames.REQUEST"`) - request IPC channel default name;
-* `RESPONSE` (equals `"RpcChannelDefaultNames.RESPONSE"`) - request IPC channel default name;
+| Name       | Equals                              | Description                      |
+|------------|-------------------------------------|----------------------------------|
+| `REQUEST`  | `"RpcChannelDefaultNames.REQUEST"`  | Request IPC channel default name |
+| `RESPONSE` | `"RpcChannelDefaultNames.RESPONSE"` | Eequest IPC channel default name |
 
 ### Examples
 
