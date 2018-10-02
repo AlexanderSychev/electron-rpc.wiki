@@ -1,4 +1,4 @@
-## interface `Resolver`
+## `interface Resolver`
 
 Dictionary of functions which can receive receive any arguments and returns any values:
 
