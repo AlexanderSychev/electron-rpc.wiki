@@ -13,3 +13,5 @@ Fields:
 |----------|-----------------------------------|--------------------------------|
 | `result` | `R` or `null` or `undefined`      | Remote procedure result        |
 | `error`  | `string` or `null` or `undefined` | Remote procedure error message |
+
+See also [`Envelope` fields list](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:--Envelope#fields)
