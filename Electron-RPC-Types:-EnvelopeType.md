@@ -1,4 +1,4 @@
-## const enum `EnvelopeType`
+## `const enum EnvelopeType`
 Available RPC messages (envelopes) types. Constant enumeration for TypeScript code, will be replaced to constant values after compilation. In JavaScript you can require enumeration object.
 
 Values:
