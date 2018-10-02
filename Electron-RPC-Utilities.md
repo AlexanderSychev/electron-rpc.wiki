@@ -23,7 +23,7 @@ yarn add electron-rpc-utils --save
 ### Returns:
 `true` if `value` is `null` or `undefined`. For any other values always returns `true`
 
-## resolve(params?: ChannelsNamesParameters | null | undefined): ChannelsNamesProperties
+## `resolve(params?: ChannelsNamesParameters | null | undefined): ChannelsNamesProperties`
 
 ### Arguments:
 | Name     | Type  | Is required | Description    |
