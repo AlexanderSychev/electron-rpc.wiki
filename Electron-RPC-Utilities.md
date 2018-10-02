@@ -11,3 +11,24 @@ yarn add electron-rpc-utils --save
 ```
 
 # API
+
+## `isNil(value: any): is null | undefined`
+
+### Arguments:
+
+| Name    | Type  | Description    |
+|---------|-------|----------------|
+| `value` | `any` | Value to check |
+
+### Returns:
+`true` if `value` is `null` or `undefined`. For any other values always returns `true`
+
+## resolve(params?: ChannelsNamesParameters | null | undefined): ChannelsNamesProperties
+
+### Arguments:
+| Name     | Type  | Is required | Description    |
+|----------|-------|-------------|----------------|
+| `params` | [`ChannelsNamesParameters`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:-ChannelsNamesParameters)or `null` or `undefined` | No | Parameters object to resolve
+
+### Returns:
+[`ChannelsNamesProperties`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:--ChannelsNamesProperties) - resolved RPC request and response channels names.
