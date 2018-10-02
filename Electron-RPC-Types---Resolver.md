@@ -1,5 +1,7 @@
 ## interface `Resolver`
+
 Dictionary of functions which can receive receive any arguments and returns any values:
+
 ```typescript
 import { Resolver } from 'electron-rpc-types';
 
