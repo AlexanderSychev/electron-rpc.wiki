@@ -1,5 +1,5 @@
 # `interface ChannelsNamesProperties`
-Resolved version of [`ChannelsNamesParameters`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:-ChannelsNamesParameters) - all fields are exists and they are a strings.
+[`ChannelsNamesParameters`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:-ChannelsNamesParameters) resolved by `resolve` function from `"electron-rpc-channels-names-resolver"` package - all fields are exists and they are a strings.
 
 Fields:
 
