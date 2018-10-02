@@ -1,7 +1,7 @@
 ## `interface Envelope`
 Common signature for RPC requests and responses.
 
-Fields:
+### Fields:
 
 | Name | Type | Is required | Description |
 |------|------|-------------|-------------|
