@@ -1,13 +1,13 @@
 # `interface Response<R = any> extends Envelope`
 RPC response signature, extends [`Envelope`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:--Envelope) interface.
 
-Generic arguments:
+### Generic arguments:
 
 | Name | Type  | Description                       |
 |------|-------|-----------------------------------|
 | `R`  | `any` | Remote procedure result signature |
 
-Fields:
+### Fields:
 
 | Name     | Type                              |                                |
 |----------|-----------------------------------|--------------------------------|
