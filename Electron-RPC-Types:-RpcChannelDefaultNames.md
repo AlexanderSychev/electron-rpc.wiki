@@ -1,7 +1,7 @@
-## `const enum RpcChannelDefaultNames`
+# `const enum RpcChannelDefaultNames`
 Default Electron IPC responses and requests channels names. Constant enumeration for TypeScript code, will be replaced to constant values after compilation. In JavaScript you can require enumeration object.
 
-Values:
+### Values:
 
 | Name       | Equals                              | Description                      |
 |------------|-------------------------------------|----------------------------------|
