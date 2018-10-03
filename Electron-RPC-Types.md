@@ -65,45 +65,7 @@ const DEFAULT_REQUEST_CHANNEL_NAME = RpcChannelDefaultNames.REQUEST;
 const DEFAULT_RESPONSE_CHANNEL_NAME = RpcChannelDefaultNames.RESPONSE;
 ```
 
-## `interface ChannelsNamesProperties`
-[`ChannelsNamesParameters`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:-ChannelsNamesParameters) resolved by [`resolve`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities#resolveparams-channelsnamesparameters--null--undefined-channelsnamesproperties) function at ["electron-rpc-utils"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities) package - all fields are exists and they are a strings.
-
-### Fields:
-
-| Name                     | Type     | Is required | Description                                |
-|--------------------------|----------|-------------|--------------------------------------------|
-| `rpcRequestChannelName`  | `string` | Yes         | Name of Electron channel for RPC requests  |
-| `rpcResponseChannelName` | `string` | Yes         | Name of Electron channel for RPC responses |
-
-
-* [`const enum EnvelopeType`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:-EnvelopeType)
-* [`interface ChannelsNamesParameters`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:-ChannelsNamesParameters)
-* [`Envelope`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:--Envelope)
-* [`interface Request<A extends any[] = []> extends Envelope`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:-Request)
-* [`interface Response<R = any> extends Envelope`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:-Response)
-
-## `interface ChannelsNamesParameters`
-Request and response IPC channels names parameters - all fields are optional, and will be automatically resolved to [`ChannelsNamesProperties`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:--ChannelsNamesProperties) by [`resolve`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities#resolveparams-channelsnamesparameters--null--undefined-channelsnamesproperties) function at ["electron-rpc-utils"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities) package.
-
-### Fields:
-
-| Name                     | Type                              | Is required | Description                     |
-|--------------------------|-----------------------------------|-------------|---------------------------------|
-| `rpcRequestChannelName`  | `string` or `null` or `undefined` | No          | Name of Electron channel for RPC requests  |
-| `rpcResponseChannelName` | `string` or `null` or `undefined` | No          | Name of Electron channel for RPC responses |
-
-## `interface Envelope`
-Common signature for RPC requests and responses.
-
-### Fields:
-
-| Name | Type | Is required | Description |
-|------|------|-------------|-------------|
-| `uuid` | `string` | Yes | Envelope unique identifier (UUID v4) |
-| `type` | [`EnvelopeType`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:-EnvelopeType) | Yes | Envelope type |
-| `procedure` | `string` | Yes | name of procedure |
-
-# `const enum EnvelopeType`
+## `const enum EnvelopeType`
 Available RPC messages (envelopes) types. Constant enumeration for TypeScript code, will be replaced to constant values after compilation. In JavaScript you can require enumeration object.
 
 ### Values:
@@ -113,7 +75,6 @@ Available RPC messages (envelopes) types. Constant enumeration for TypeScript co
 | `BLOCKING` | `"EnvelopeType.BLOCKING"` | Blocking (several requests of this type will be executed only in turn) |
 
 ### Examples
-
 **TypeScript:**
 ```typescript
 import { EnvelopeType } from 'electron-rpc-types';
@@ -134,6 +95,38 @@ const { EnvelopeType } = require('electron-rpc-types');
 const NONBLOCKING = EnvelopeType.NONBLOCKING;
 const BLOCKING = EnvelopeType.BLOCKING;
 ```
+
+## `interface ChannelsNamesParameters`
+Request and response IPC channels names parameters - all fields are optional, and will be automatically resolved to [`ChannelsNamesProperties`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:--ChannelsNamesProperties) by [`resolve`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities#resolveparams-channelsnamesparameters--null--undefined-channelsnamesproperties) function at ["electron-rpc-utils"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities) package.
+
+### Fields:
+
+| Name                     | Type                              | Is required | Description                     |
+|--------------------------|-----------------------------------|-------------|---------------------------------|
+| `rpcRequestChannelName`  | `string` or `null` or `undefined` | No          | Name of Electron channel for RPC requests  |
+| `rpcResponseChannelName` | `string` or `null` or `undefined` | No          | Name of Electron channel for RPC responses |
+
+## `interface ChannelsNamesProperties`
+[`ChannelsNamesParameters`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:-ChannelsNamesParameters) resolved by [`resolve`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities#resolveparams-channelsnamesparameters--null--undefined-channelsnamesproperties) function at ["electron-rpc-utils"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities) package - all fields are exists and they are a strings.
+
+### Fields:
+
+| Name                     | Type     | Is required | Description                                |
+|--------------------------|----------|-------------|--------------------------------------------|
+| `rpcRequestChannelName`  | `string` | Yes         | Name of Electron channel for RPC requests  |
+| `rpcResponseChannelName` | `string` | Yes         | Name of Electron channel for RPC responses |
+
+## `interface Envelope`
+Common signature for RPC requests and responses.
+
+### Fields:
+
+| Name | Type | Is required | Description |
+|------|------|-------------|-------------|
+| `uuid` | `string` | Yes | Envelope unique identifier (UUID v4) |
+| `type` | [`EnvelopeType`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:-EnvelopeType) | Yes | Envelope type |
+| `procedure` | `string` | Yes | name of procedure |
+
 # `interface Request<A extends any[] = []> extends Envelope`
 
 RPC request signature, extends [`Envelope`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:--Envelope) interface.
