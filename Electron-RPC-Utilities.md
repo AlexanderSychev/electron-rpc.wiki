@@ -28,7 +28,7 @@ yarn add electron-rpc-utils --save
 ### Arguments:
 | Name     | Type  | Is required | Description    |
 |----------|-------|-------------|----------------|
-| `params` | [`ChannelsNamesParameters`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:-ChannelsNamesParameters)or `null` or `undefined` | No | Parameters object to resolve
+| `params` | [`ChannelsNamesParameters`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types#interface-channelsnamesparameters) or `null` or `undefined` | No | Parameters object to resolve
 
 ### Returns:
-[`ChannelsNamesProperties`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types:--ChannelsNamesProperties) - resolved RPC request and response channels names.
+[`ChannelsNamesProperties`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types#interface-channelsnamesproperties) - resolved RPC request and response channels names.
