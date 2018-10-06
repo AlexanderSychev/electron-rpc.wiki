@@ -11,6 +11,16 @@ yarn add electron-rpc-client --save
 
 # API
 
+## Contents
+
+* [`interface ClientParameters extends ChannelsNamesParameters`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client#interface-clientparameters-extends-channelsnamesparameters)
+* [`interface RequestParams<A extends any[] = any[]>`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client#interface-requestparamsa-extends-any--any)
+* [`class Client`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client#class-client)
+  * [`new Client(params: ClientParameters)`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client#constructor)
+  * [`Client.prototype.request<A extends any[] = any[], R = any>(params: RequestParams<A>): Promise<R>`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client#clientprototyperequesta-extends-any--any-r--anyparams-requestparamsa-promiser)
+  * [`Client.prototype.nonblocking<A extends any[] = any[], R = any>(procedure: string, ...args: A): Promise<R>`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client#clientprototypenonblockinga-extends-any--any-r--anyprocedure-string-args-a-promiser)
+  * [`Client.prototype.blocking<A extends any[] = any[], R = any>(procedure: string, ...args: A): Promise<R>`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client#clientprototypeblockinga-extends-any--any-r--anyprocedure-string-args-a-promiser)
+
 ## `interface ClientParameters extends ChannelsNamesParameters`
 
 [`Client`](#class-client) class constructor parameters object. Extends interface [`ChannelsNamesParameters`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types#interface-channelsnamesparameters).
@@ -47,7 +57,7 @@ RCP Client service class
 ### Constructor
 
 ```typescript
-import { Client } from 'electron-rpc-client;
+import { Client } from 'electron-rpc-client';
 const client = new Client(params: ClientParameters)
 ```
 
