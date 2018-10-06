@@ -19,6 +19,9 @@ yarn install electron-rpc-types --save
 * [`interface Envelope`](#interface-envelope)
 * [`interface Request<A extends any[] = any[]> extends Envelope`](#interface-requesta-extends-any---extends-envelope)
 * [`interface Response<R = any> extends Envelope`](#interface-responser--any-extends-envelope)
+* [`interface RequestLoggingFunction`](#interface-requestloggingfunction)
+* [`interface SuccessLoggingFunction`](#interface-successloggingfunction)
+* [`interface ErrorLoggingFunction`](#interface-errorloggingfunction)
 
 ## `interface Resolver`
 
@@ -45,7 +48,7 @@ const resolver: Resolver = {
 ## `const enum RpcChannelDefaultNames`
 Default Electron IPC responses and requests channels names. Constant enumeration for TypeScript code, will be replaced to constant values after compilation. In JavaScript you can require enumeration object.
 
-### Values:
+### Values
 
 | Name       | Equals                              | Description                      |
 |------------|-------------------------------------|----------------------------------|
@@ -109,7 +112,7 @@ const BLOCKING = EnvelopeType.BLOCKING;
 ## `interface ChannelsNamesParameters`
 Request and response IPC channels names parameters - all fields are optional, and will be automatically resolved to [`ChannelsNamesProperties`](#interface-channelsnamesproperties) by [`resolve`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities#resolveparams-channelsnamesparameters--null--undefined-channelsnamesproperties) function at ["electron-rpc-utils"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities) package.
 
-### Fields:
+### Fields
 
 | Name                     | Type                              | Is required | Description                     |
 |--------------------------|-----------------------------------|-------------|---------------------------------|
@@ -119,7 +122,7 @@ Request and response IPC channels names parameters - all fields are optional, an
 ## `interface ChannelsNamesProperties`
 [`ChannelsNamesParameters`](#interface-channelsnamesparameters) resolved by [`resolve`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities#resolveparams-channelsnamesparameters--null--undefined-channelsnamesproperties) function at ["electron-rpc-utils"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities) package - all fields are exists and they are a strings.
 
-### Fields:
+### Fields
 
 | Name                     | Type     | Is required | Description                                |
 |--------------------------|----------|-------------|--------------------------------------------|
@@ -141,13 +144,13 @@ Common signature for RPC requests and responses.
 
 RPC request signature, extends [`Envelope`](#interface-envelope) interface.
 
-Generic arguments:
+Generic arguments
 
 | Name | Extends | Default | Description               |
 |------|---------|---------|---------------------------|
 | `A`  | `any[]` | `any[]` | Arguments tuple signature |
 
-### Fields:
+### Fields
 
 | Name   | Type | Description                             |
 |--------|------|-----------------------------------------|
@@ -158,13 +161,13 @@ See also [`Envelope` fields list](#interface-envelope)
 # `interface Response<R = any> extends Envelope`
 RPC response signature, extends [`Envelope`](#interface-envelope) interface.
 
-### Generic arguments:
+### Generic arguments
 
 | Name | Type  | Description                       |
 |------|-------|-----------------------------------|
 | `R`  | `any` | Remote procedure result signature |
 
-### Fields:
+### Fields
 
 | Name     | Type                              |                                |
 |----------|-----------------------------------|--------------------------------|
@@ -172,3 +175,38 @@ RPC response signature, extends [`Envelope`](#interface-envelope) interface.
 | `error`  | `string` or `null` or `undefined` | Remote procedure error message |
 
 See also [`Envelope` fields list](#interface-envelope)
+
+## `interface RequestLoggingFunction`
+
+Signature of requests logging function.
+
+### Arguments
+
+| Name       | Type                                       | Description                |
+|------------|--------------------------------------------|----------------------------|
+| `envelope` | [`EnvelopeType`](#const-enum-envelopetype) | Common envelope data       |
+| `args`     | `any[]`                                    | Remote procedure arguments |
+
+## `interface SuccessLoggingFunction`
+
+Signature of success logging function.
+
+### Arguments
+
+| Name       | Type                                       | Description                |
+|------------|--------------------------------------------|----------------------------|
+| `envelope` | [`EnvelopeType`](#const-enum-envelopetype) | Common envelope data       |
+| `args`     | `any[]`                                    | Remote procedure arguments |
+| `response` | `any`                                      | Remote procedure result    |
+
+## `interface ErrorLoggingFunction`
+
+Signature of error logging function.
+
+### Arguments
+
+| Name       | Type                                       | Description                |
+|------------|--------------------------------------------|----------------------------|
+| `envelope` | [`EnvelopeType`](#const-enum-envelopetype) | Common envelope data       |
+| `args`     | `any[]`                                    | Remote procedure arguments |
+| `error`    | `any`                                      | Remote procedure error     |
