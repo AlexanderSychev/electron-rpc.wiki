@@ -15,11 +15,11 @@ yarn add electron-rpc-client --save
 
 * [`interface ClientParameters extends ChannelsNamesParameters`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client#interface-clientparameters-extends-channelsnamesparameters)
 * [`interface RequestParams<A extends any[] = any[]>`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client#interface-requestparamsa-extends-any--any)
-* [`class Client`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client#class-client)
-  * [`new Client(params: ClientParameters)`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client#constructor)
-  * [`Client.prototype.request<A extends any[] = any[], R = any>(params: RequestParams<A>): Promise<R>`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client#clientprototyperequesta-extends-any--any-r--anyparams-requestparamsa-promiser)
-  * [`Client.prototype.nonblocking<A extends any[] = any[], R = any>(procedure: string, ...args: A): Promise<R>`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client#clientprototypenonblockinga-extends-any--any-r--anyprocedure-string-args-a-promiser)
-  * [`Client.prototype.blocking<A extends any[] = any[], R = any>(procedure: string, ...args: A): Promise<R>`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client#clientprototypeblockinga-extends-any--any-r--anyprocedure-string-args-a-promiser)
+* [`class Client extends Loggable`](#class-client-extends-loggable)
+  * [`new Client(params: ClientParameters)`](#constructor)
+  * [`public request<A extends any[] = any[], R = any>(params: RequestParams<A>): Promise<R>`](#public-requesta-extends-any--any-r--anyparams-requestparamsa-promiser)
+  * [`public nonblocking<A extends any[] = any[], R = any>(procedure: string, ...args: A): Promise<R>`](#public-nonblockinga-extends-any--any-r--anyprocedure-string-args-a-promiser)
+  * [`public blocking<A extends any[] = any[], R = any>(procedure: string, ...args: A): Promise<R>`](#public-blockinga-extends-any--any-r--anyprocedure-string-args-a-promiser)
 
 ## `interface ClientParameters extends ChannelsNamesParameters`
 
@@ -50,16 +50,13 @@ Parameters for [`request`](#clientprototyperequesta-extends-any--any-r--anyparam
 | `type`      | No       | [`EnvelopeType`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types#const-enum-envelopetype) | `'EnvelopeType.BLOCKING'` | Type of request envelope   |
 | `args`      | No       | `A`            | `[]`                      | Remote procedure arguments |
 
-## `class Client`
+## `class Client extends Loggable`
 
-RCP Client service class
+RCP Client service class. Extends [`Loggable`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities#abstract-class-loggable) class.
 
 ### Constructor
 
-```typescript
-import { Client } from 'electron-rpc-client';
-const client = new Client(params: ClientParameters)
-```
+#### `public new Client(params: ClientParameters)`
 
 #### Arguments
 
@@ -69,7 +66,7 @@ const client = new Client(params: ClientParameters)
 
 ### Methods
 
-#### `Client.prototype.request<A extends any[] = any[], R = any>(params: RequestParams<A>): Promise<R>`
+#### `public request<A extends any[] = any[], R = any>(params: RequestParams<A>): Promise<R>`
 
 Common request sending method
 
@@ -90,7 +87,7 @@ Common request sending method
 
 `Promise` with remote procedure result `R`.
 
-#### `Client.prototype.nonblocking<A extends any[] = any[], R = any>(procedure: string, ...args: A): Promise<R>`
+#### `public nonblocking<A extends any[] = any[], R = any>(procedure: string, ...args: A): Promise<R>`
 
 Nonblocking (`'EnvelopeType.NONBLOCKING'`) request sending.
 
@@ -108,7 +105,7 @@ Nonblocking (`'EnvelopeType.NONBLOCKING'`) request sending.
 | `procedure` | `string` | Remote procedure name      |
 | `...args`   | `A`      | Remote procedure arguments |
 
-#### `Client.prototype.blocking<A extends any[] = any[], R = any>(procedure: string, ...args: A): Promise<R>`
+#### `public blocking<A extends any[] = any[], R = any>(procedure: string, ...args: A): Promise<R>`
 
 Blocking (`'EnvelopeType.BLOCKING'`) request sending.
 
