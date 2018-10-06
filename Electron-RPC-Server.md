@@ -11,6 +11,12 @@ yarn add electron-rpc-server --save
 
 # API
 
+## Contents
+* [`class Server`](#class-server)
+  * [`new Server(bus: IpcMain | IpcRenderer, resolver: Resolver, channels?: ChannelsNamesParameters | null | undefined)`](#constructor)
+  * [`Server.prototype.start(): void`](#serverprototypestart-void)
+  * [`Server.prototype.stop(): void`](#serverprototypestop-void)
+
 ## `class Server`
 
 RPC Server service
