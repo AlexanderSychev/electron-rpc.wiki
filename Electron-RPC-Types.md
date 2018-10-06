@@ -17,7 +17,7 @@ yarn install electron-rpc-types --save
 * [`interface ChannelsNamesParameters`](#interface-channelsnamesparameters)
 * [`interface ChannelsNamesProperties`](#interface-channelsnamesproperties)
 * [`interface Envelope`](#interface-envelope)
-* [`interface Request<A extends any[] = []> extends Envelope`](#interface-requesta-extends-any---extends-envelope)
+* [`interface Request<A extends any[] = any[]> extends Envelope`](#interface-requesta-extends-any---extends-envelope)
 * [`interface Response<R = any> extends Envelope`](#interface-responser--any-extends-envelope)
 
 ## `interface Resolver`
@@ -137,7 +137,7 @@ Common signature for RPC requests and responses.
 | `type` | [`EnvelopeType`](#const-enum-envelopetype) | Yes | Envelope type |
 | `procedure` | `string` | Yes | name of procedure |
 
-# `interface Request<A extends any[] = []> extends Envelope`
+# `interface Request<A extends any[] = any[]> extends Envelope`
 
 RPC request signature, extends [`Envelope`](#interface-envelope) interface.
 
