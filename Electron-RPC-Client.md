@@ -12,41 +12,106 @@ yarn add electron-rpc-client --save
 # API
 
 ## `interface ClientParameters extends ChannelsNamesParameters`
-`Client` class constructor parameters object. Extends `ChannelsNamesParameters` interface (see "electron-rpc-types" README).
 
-Fields:
+[`Client`](#class-client) class constructor parameters object. Extends interface [`ChannelsNamesParameters`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types#interface-channelsnamesparameters).
 
-* `receiver` (`IpcRenderer` for Render Process, `IpcMain` for Main Process) - messages receiver (listens);
-/** Messages sender */
-* `sender` (`IpcRenderer` for Render Process,  `WebContents` for Main Process);
+### Fields
 
-## `interface RequestParams<A extends any[] = []>`
-Parameters for `request` method of `Client` class.
+| Name | Type | Description |
+|------|------|-------------|
+| `receiver` | [`ipcRenderer`](https://electronjs.org/docs/api/ipc-renderer#ipcrenderer) for Render Process, [`ipcMain`](https://electronjs.org/docs/api/ipc-main#ipcmain) for Main Process | Messages receiver
+| `sender` |  [`ipcRenderer`](https://electronjs.org/docs/api/ipc-renderer#ipcrenderer) for Render Process,  [`webContents`](https://electronjs.org/docs/api/web-contents#webcontents) for Main Process | Messages sender
 
-Generic types:
-* `A` - remote procedure arguments tuple;
+## `interface RequestParams<A extends any[] = any[]>`
 
-Fields:
+Parameters for [`request`](#clientprototyperequesta-extends-any--any-r--anyparams-requestparamsa-promiser) method of [`Client`](#class-client) class.
 
-* `procedure` (`string`) - remote procedure name (`Resolver` object field name);
-* `type` (optional, `EnvelopeType`) - type of request;
-* `args` (optional, `A`, empty array by default) - remote procedure arguments;
+### Generic types
+
+| Name | Extends | Default | Description                      |
+|------|---------|---------|----------------------------------|
+| `A`  | `any[]` | `any[]` | Remote procedure arguments tuple |
+
+### Fields
+
+| Name        | Required | Type           | Default value             | Description                |
+|-------------|----------|----------------|---------------------------|----------------------------|
+| `procedure` | Yes      | `string`       | -                         | Remote procedure name      |
+| `type`      | No       | [`EnvelopeType`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types#const-enum-envelopetype) | `'EnvelopeType.BLOCKING'` | Type of request envelope   |
+| `args`      | No       | `A`            | `[]`                      | Remote procedure arguments |
 
 ## `class Client`
+
 RCP Client service class
 
-### `new Client(params: ClientParameters)`
-Arguments:
-* **`params`: `ClientParameters`** - client service parameters (see `ClientParameters`);
+### Constructor
 
-#### `Client.prototype.request<A extends any[] = any[], R = void>(params: RequestParams<A>): Promise<R>`
+```typescript
+import { Client } from 'electron-rpc-client;
+const client = new Client(params: ClientParameters)
+```
+
+#### Arguments
+
+| Name     | Type | Description |
+|----------|------|-------------|
+| `params` | [`ClientParameters`](#interface-clientparameters-extends-channelsnamesparameters) | service parameters |
+
+### Methods
+
+#### `Client.prototype.request<A extends any[] = any[], R = any>(params: RequestParams<A>): Promise<R>`
+
 Common request sending method
 
-Generic types:
-* `A` (`any[]` by default) - remote procedure arguments tuple;
-* `R` (`void` by default) - remote procedure result type;
+##### Generic types
 
-Arguments:
-* **`params`: `RequestParams<A>`** - request parameters
+| Name | Extends | Default | Description                      |
+|:----:|:-------:|:-------:|----------------------------------|
+| `A`  | `any[]` | `any[]` | Remote procedure arguments tuple |
+| `R`  | -       | `any`   | Remote procedure result type     |
 
-Returns `Promise` with remove procedure result.
+##### Arguments
+
+| Name     | Type                                                             | Description        |
+|----------|------------------------------------------------------------------|--------------------|
+| `params` | [`RequestParams<A>`](#interface-requestparamsa-extends-any--any) | Request parameters |
+
+##### Returns
+
+`Promise` with remote procedure result `R`.
+
+#### `Client.prototype.nonblocking<A extends any[] = any[], R = any>(procedure: string, ...args: A): Promise<R>`
+
+Nonblocking (`'EnvelopeType.NONBLOCKING'`) request sending.
+
+##### Generic types
+
+| Name | Extends | Default | Description                      |
+|:----:|:-------:|:-------:|----------------------------------|
+| `A`  | `any[]` | `any[]` | Remote procedure arguments tuple |
+| `R`  | -       | `any`   | Remote procedure result type     |
+
+##### Arguments
+
+| Name        | Type     | Description                |
+|-------------|----------|----------------------------|
+| `procedure` | `string` | Remote procedure name      |
+| `...args`   | `A`      | Remote procedure arguments |
+
+#### `Client.prototype.blocking<A extends any[] = any[], R = any>(procedure: string, ...args: A): Promise<R>`
+
+Blocking (`'EnvelopeType.BLOCKING'`) request sending.
+
+##### Generic types
+
+| Name | Extends | Default | Description                      |
+|:----:|:-------:|:-------:|----------------------------------|
+| `A`  | `any[]` | `any[]` | Remote procedure arguments tuple |
+| `R`  | -       | `any`   | Remote procedure result type     |
+
+##### Arguments
+
+| Name        | Type     | Description                |
+|-------------|----------|----------------------------|
+| `procedure` | `string` | Remote procedure name      |
+| `...args`   | `A`      | Remote procedure arguments |
