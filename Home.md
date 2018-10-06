@@ -30,3 +30,4 @@ This packages provides implementation of Remote Procedure Call (RPC) Protocol fo
     * [`new Server(bus: IpcMain | IpcRenderer, resolver: Resolver, channels?: ChannelsNamesParameters | null | undefined)`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Server#constructor)
     * [`Server.prototype.start(): void`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Server#serverprototypestart-void)
     * [`Server.prototype.stop(): void`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Server#serverprototypestop-void)
+* [Package "electron-rpc-common"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Common)
