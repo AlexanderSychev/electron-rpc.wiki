@@ -10,6 +10,16 @@ yarn install electron-rpc-types --save
 ```
 # Types
 
+**Contents:**
+* [`interface Resolver`](#interface-resolver)
+* [`const enum RpcChannelDefaultNames`](#const-enum-rpcchanneldefaultnames)
+* [`const enum EnvelopeType`](#const-enum-envelopetype)
+* [`interface ChannelsNamesParameters`](#interface-channelsnamesparameters)
+* [`interface ChannelsNamesProperties`](#interface-channelsnamesproperties)
+* [`interface Envelope`](#interface-envelope)
+* [`interface Request<A extends any[] = []> extends Envelope`](#interface-requesta-extends-any---extends-envelope)
+* [`interface Response<R = any> extends Envelope`](#interface-responser--any-extends-envelope)
+
 ## `interface Resolver`
 
 Dictionary of functions which can receive receive any arguments and returns any values:
