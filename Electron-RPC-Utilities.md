@@ -12,6 +12,11 @@ yarn add electron-rpc-utils --save
 
 # API
 
+## Contents
+
+* [`isNil(value: any): is null | undefined`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities#isnilvalue-any-is-null--undefined)
+* [`resolve(params?: ChannelsNamesParameters | null | undefined): ChannelsNamesProperties`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities#resolveparams-channelsnamesparameters--null--undefined-channelsnamesproperties)
+
 ## `isNil(value: any): is null | undefined`
 
 ### Arguments:
