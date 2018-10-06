@@ -19,7 +19,7 @@ yarn add electron-rpc-server --save
 
 ## `class Server extends Loggable`
 
-RPC Server service. Extends [`Loggable`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities#abstract-class-loggable) class
+RPC Server service. Extends [`Loggable`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities#abstract-class-loggable) class.
 
 ### Constructor
 
