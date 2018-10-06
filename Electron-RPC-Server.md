@@ -12,45 +12,18 @@ yarn add electron-rpc-server --save
 # API
 
 ## Contents
-* [`class Server`](#class-server)
+* [`class Server`](#class-server-extends-loggable)
   * [`new Server(bus: IpcMain | IpcRenderer, resolver: Resolver, channels?: ChannelsNamesParameters | null | undefined)`](#constructor)
-  * [`Server.prototype.start(): void`](#serverprototypestart-void)
-  * [`Server.prototype.stop(): void`](#serverprototypestop-void)
+  * [`public start(): void`](#public-start-void)
+  * [`public stop(): void`](#public-stop-void)
 
-## `class Server`
+## `class Server extends Loggable`
 
-RPC Server service
+RPC Server service. Extends [`Loggable`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities#abstract-class-loggable) class
 
 ### Constructor
 
-```typescript
-import { ipcMain } from 'electron';
-import { Server } from 'electron-rpc-server';
-
-const sleep = (ms: number): Promise<void> => new Promise(resolve => setTimeout(resolve, ms));
-
-const server = new Server(ipcMain, {
-    nonblocking: async () => {
-        console.log('nonblocking started');
-        await sleep(1000);
-        console.log('nonblocking done');
-    },
-    blocking: async () => {
-        console.log('blocking started');
-        await sleep(1000);
-        console.log('blocking done');
-    },
-    foo: async () => {
-        console.log('withResult');
-        await sleep(500);
-        return 'bar';
-    },
-    echo: async (message: string) => {
-        console.log(`echo ${message}`);
-        return message;
-    },
-});
-```
+#### `public new Server(bus: IpcMain | IpcRenderer, resolver: Resolver, channels?: ChannelsNamesParameters | null | undefined)`
 
 #### Arguments
 
@@ -62,10 +35,10 @@ const server = new Server(ipcMain, {
 
 ### Methods
 
-#### `Server.prototype.start(): void`
+#### `public start(): void`
 
 Start RPC server - attach listeners to request and response events.
 
-#### `Server.prototype.stop(): void`
+#### `public stop(): void`
 
 Stop RPC server - detach listeners from requests and response events.
