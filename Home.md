@@ -31,3 +31,7 @@ This packages provides implementation of Remote Procedure Call (RPC) Protocol fo
     * [`Server.prototype.start(): void`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Server#serverprototypestart-void)
     * [`Server.prototype.stop(): void`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Server#serverprototypestop-void)
 * [Package "electron-rpc-common"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Common)
+* [Render process (browser) usage](https://github.com/AlexanderSychev/electron-rpc/wiki/Render-process-(browser)-usage)
+  * [Bundles](https://github.com/AlexanderSychev/electron-rpc/wiki/Render-process-(browser)-usage#bundles)
+  * [Using with Webpack](https://github.com/AlexanderSychev/electron-rpc/wiki/Render-process-(browser)-usage#using-with-webpack)
+  * [`ElectronRPC` (`window.ElectronRPC`) signature table](https://github.com/AlexanderSychev/electron-rpc/wiki/Render-process-(browser)-usage#electronrpc-windowelectronrpc-signature-table)
