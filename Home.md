@@ -17,6 +17,13 @@ This packages provides implementation of Remote Procedure Call (RPC) Protocol fo
   * [`interface RequestLoggingFunction`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types#interface-requestloggingfunction)
   * [`interface SuccessLoggingFunction`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types#interface-successloggingfunction)
   * [`interface ErrorLoggingFunction`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Types#interface-errorloggingfunction)
+* [Package "electron-rpc-async-queue"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Async-Queue)
+  * [`interface TaskBody<A extends any[] = any[], R = any>`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Async-Queue#interface-taskbodya-extends-any--any-r--any)
+  * [`interface TaskResult<A extends any[] = any[], R = any>`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Async-Queue#interface-taskresulta-extends-any--any-r--any)
+  * [`class AsyncQueue`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Async-Queue#class-asyncqueue)
+    * [`public new AsyncQueue()`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Async-Queue#constructor)
+    * [`public push<A extends any[] = any[], R = any>(body: TaskBody<A, R>, ...args: A): Promise<TaskResult<A, R>>`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Async-Queue#public-pusha-extends-any--any-r--anybody-taskbodya-r-args-a-promisetaskresulta-r)
+
 * [Package "electron-rpc-utils"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities)
   * [`isNil(value: any): is null | undefined`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities#isnilvalue-any-is-null--undefined)
   * [`resolve(params?: ChannelsNamesParameters | null | undefined): ChannelsNamesProperties`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities#resolveparams-channelsnamesparameters--null--undefined-channelsnamesproperties)
