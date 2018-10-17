@@ -13,3 +13,6 @@ yarn add electron-rpc-server-controllers --save
 
 # API
 
+## `function Action(rpcName: string): MethodDecorator`
+
+Decorator factory which creates decorator which marks class as Electron RPC controller
