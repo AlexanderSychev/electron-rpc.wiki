@@ -50,3 +50,6 @@ yarn install electron-rpc-common --save
   * [`new Server(bus: IpcMain | IpcRenderer, resolver: Resolver, channels?: ChannelsNamesParameters | null | undefined)`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Server#constructor)
   * [`public start(): void`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Server#public-start-void)
   * [`public stop(): void`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Server#public-stop-void)
+* [`function Controller(name: string): ClassDecorator`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Server-Controllers#function-controllername-string-classdecorator)
+* [`Action(rpcName: string): MethodDecorator`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Server-Controllers#actionrpcname-string-methoddecorator)
+* [`bindControllersToServer(server: Server, classes: Function[]): void`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Server-Controllers#bindcontrollerstoserverserver-server-classes-function-void)
