@@ -29,30 +29,105 @@ module.exports = {
 };
 ```
 
-# `ElectronRPC` (`window.ElectronRPC`) signature table
+# `ElectronRPC` (`window.ElectronRPC`) available fields
 
-* ## `ElectronRPC.isNil`
+List of available fields with names of packages and their bundles
 
-  #### What is
-  [`isNil(value: any): is null | undefined`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities#isnilvalue-any-is-null--undefined)
+## `ElectronRPC.isNil`
 
-  #### Package(s)
+#### What is that
 
-  * ["electron-rpc-utils"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities)
-  * ["electron-rpc-common"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Common)
+[`isNil(value: any): is null | undefined`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities#isnilvalue-any-is-null--undefined)
 
-  #### Bundle(s)
+#### Packages and bundles
 
-  * `electron-rpc-utils.min.js`
-  * `electron-rpc-common.min.js`
+* ["electron-rpc-utils"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities), `electron-rpc-utils.min.js`
+* ["electron-rpc-common"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Common), `electron-rpc-common.min.js`
 
-| Field name | What is (link) | Package(s) | Bundle(s) |
-|------------|----------------|------------|-----------|
-| `ElectronRPC.resolve` | [`resolve(params?: ChannelsNamesParameters \| null \| undefined): ChannelsNamesProperties`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities#resolveparams-channelsnamesparameters--null--undefined-channelsnamesproperties) | ["electron-rpc-utils"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities)<br>["electron-rpc-common"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Common) | `electron-rpc-utils.min.js`<br>`electron-rpc-common.min.js` |
-| `ElectronRPC.AsyncQueue` | [`class AsyncQueue`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Async-Queue#class-asyncqueue) | ["electron-rpc-client"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client)<br>["electron-rpc-common"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Common) | `electron-rpc-client.min.js`<br>`electron-rpc-common.min.js` |
-| `ElectronRPC.Client` | [`class Client extends Loggable`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client#class-client-extends-loggable) | ["electron-rpc-client"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client)<br>["electron-rpc-common"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Common) | `electron-rpc-client.min.js`<br>`electron-rpc-common.min.js` |
-| `ElectronRPC.Service` | [`function Service(name: string): ClassDecorator`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client-Services#function-servicename-string-classdecorator) | ["electron-rpc-client-services"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client-Services)<br>["electron-rpc-common"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Common) | `electron-rpc-client-services.min.js`<br>`electron-rpc-common.min.js` |
-| `ElectronRPC.Procedure` | [`function Procedure(rpcName: string, type?: EnvelopeType): MethodDecorator`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client-Services#function-procedurerpcname-string-type-envelopetype-methoddecorator) | ["electron-rpc-client-services"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client-Services)<br>["electron-rpc-common"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Common) | `electron-rpc-client-services.min.js`<br>`electron-rpc-common.min.js` |
-| `ElectronRPC.stub` | [`function stub<T>(...args: any[]): T`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client-Services#function-stubtargs-any-t) | ["electron-rpc-client-services"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client-Services)<br>["electron-rpc-common"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Common) | `electron-rpc-client-services.min.js`<br>`electron-rpc-common.min.js` |
-| `ElectronRPC.bindServicesToClient` | [`function bindServicesToClient(client: Client, services: Function[]): void`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client-Services#function-bindservicestoclientclient-client-services-function-void) | ["electron-rpc-client-services"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client-Services)<br>["electron-rpc-common"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Common) | `electron-rpc-client-services.min.js`<br>`electron-rpc-common.min.js` |
-| `ElectronRPC.Server` | [`class Server extends Loggable`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Server#class-server-extends-loggable) | ["electron-rpc-server"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Server)<br>["electron-rpc-common"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Common) | `electron-rpc-server.min.js`<br>`electron-rpc-common.min.js` |
+## `ElectronRPC.resolve`
+
+#### What is that
+
+[`resolve(params?: ChannelsNamesParameters | null | undefined): ChannelsNamesProperties`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities#resolveparams-channelsnamesparameters--null--undefined-channelsnamesproperties)
+
+#### Packages and bundles
+
+* ["electron-rpc-utils"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Utilities), `electron-rpc-utils.min.js`
+* ["electron-rpc-common"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Common), `electron-rpc-common.min.js`
+
+## `ElectronRPC.AsyncQueue`
+
+#### What is that
+
+[`class AsyncQueue`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Async-Queue#class-asyncqueue)
+
+#### Packages and bundles
+
+* ["electron-rpc-client"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client), `electron-rpc-client.min.js`
+* ["electron-rpc-common"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Common), `electron-rpc-common.min.js`
+
+## `ElectronRPC.Client`
+
+#### What is that
+
+[`class Client extends Loggable`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client#class-client-extends-loggable)
+
+#### Packages and bundles
+
+* ["electron-rpc-client"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client), `electron-rpc-client.min.js`
+* ["electron-rpc-common"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Common), `electron-rpc-common.min.js`
+
+## `ElectronRPC.Service`
+
+#### What is that
+
+[`function Service(name: string): ClassDecorator`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client-Services#function-servicename-string-classdecorator)
+
+#### Packages and bundles
+
+* ["electron-rpc-client-services"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client-Services), `electron-rpc-client-services.min.js`
+* ["electron-rpc-common"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Common), `electron-rpc-common.min.js`
+
+## `ElectronRPC.Procedure`
+
+#### What is that
+
+[`function Procedure(rpcName: string, type?: EnvelopeType): MethodDecorator`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client-Services#function-procedurerpcname-string-type-envelopetype-methoddecorator)
+
+#### Packages and bundles
+
+* ["electron-rpc-client-services"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client-Services), `electron-rpc-client-services.min.js`
+* ["electron-rpc-common"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Common), `electron-rpc-common.min.js`
+
+## `ElectronRPC.stub`
+
+#### What is that
+
+[`function stub<T>(...args: any[]): T`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client-Services#function-stubtargs-any-t)
+
+#### Packages and bundles
+
+* ["electron-rpc-client-services"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client-Services), `electron-rpc-client-services.min.js`
+* ["electron-rpc-common"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Common), `electron-rpc-common.min.js`
+
+## `ElectronRPC.bindServicesToClient`
+
+#### What is that
+
+[`function bindServicesToClient(client: Client, services: Function[]): void`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client-Services#function-bindservicestoclientclient-client-services-function-void)
+
+#### Packages and bundles
+
+* ["electron-rpc-client-services"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Client-Services), `electron-rpc-client-services.min.js`
+* ["electron-rpc-common"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Common), `electron-rpc-common.min.js`
+
+## `ElectronRPC.Server`
+
+#### What is that
+
+[`class Server extends Loggable`](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Server#class-server-extends-loggable)
+
+#### Packages and bundles
+
+* ["electron-rpc-server"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Server), `electron-rpc-server.min.js`
+* ["electron-rpc-common"](https://github.com/AlexanderSychev/electron-rpc/wiki/Electron-RPC-Common), `electron-rpc-common.min.js`
